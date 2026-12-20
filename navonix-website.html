@@ -547,7 +547,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
         <p class="lead">Share a few details about your brand and where work or data gets stuck. We read every message and reply with questions or a time to talk.</p>
       </div>
       <form class="form-card" id="enquiry-form" action="https://formsubmit.co/bhavyabajaj2006@gmail.com" method="POST" novalidate>
-        <input type="hidden" name="_next" id="f-next" value="">
         <input type="hidden" name="_subject" value="New Navonix enquiry">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -615,42 +614,66 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 
 <script>
 (function () {
+  var AJAX_URL = "https://formsubmit.co/ajax/bhavyabajaj2006@gmail.com";
   var form = document.getElementById("enquiry-form");
   var statusEl = document.getElementById("form-status");
   var btn = document.getElementById("f-submit");
-  var nextEl = document.getElementById("f-next");
   var year = document.getElementById("year");
   if (year) { year.textContent = new Date().getFullYear(); }
 
-  // On a hosted site, send people back here after the message is sent.
-  if (/^https?:$/.test(location.protocol)) {
-    nextEl.value = location.origin + location.pathname + "?sent=1#contact";
-  } else {
-    nextEl.disabled = true;
+  function done(ok, msg) {
+    statusEl.textContent = msg;
+    btn.disabled = false;
+    if (ok) { form.reset(); }
   }
 
-  if (/[?&]sent=1/.test(location.search)) {
-    statusEl.textContent = "Thanks. We have your message and will reply soon.";
-    try { history.replaceState(null, "", location.pathname + "#contact"); } catch (err) {}
+  // Backup route: post the form into a hidden frame so the visitor never leaves the page.
+  function sendViaFrame() {
+    var frame = document.createElement("iframe");
+    frame.name = "navonix-sink";
+    frame.hidden = true;
+    frame.setAttribute("aria-hidden", "true");
+    frame.tabIndex = -1;
+    document.body.appendChild(frame);
+    var finished = false;
+    frame.addEventListener("load", function () {
+      try { if (frame.contentWindow.location.href === "about:blank") { return; } } catch (err) { /* cross-origin: the response arrived */ }
+      if (finished) { return; }
+      finished = true;
+      done(true, "Thanks. We have your message and will reply soon.");
+      setTimeout(function () { frame.remove(); }, 500);
+    });
+    setTimeout(function () {
+      if (!finished) { finished = true; done(false, "Your message could not be sent. Please try again, or email bhavyabajaj2006@gmail.com."); }
+    }, 20000);
+    form.target = "navonix-sink";
+    HTMLFormElement.prototype.submit.call(form);
   }
-
-  window.addEventListener("pageshow", function () { btn.disabled = false; });
 
   form.addEventListener("submit", function (e) {
+    e.preventDefault();
     var name = form.elements["name"].value.trim();
     var email = form.elements["email"].value.trim();
     if (!name || email.indexOf("@") < 1) {
-      e.preventDefault();
       statusEl.textContent = "Please add your name and a valid work email.";
       return;
     }
     if (window.claude) {
-      e.preventDefault();
       statusEl.textContent = "This preview cannot send messages. Use the form on your hosted site.";
       return;
     }
     statusEl.textContent = "Sending...";
     btn.disabled = true;
+    fetch(AJAX_URL, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && (data.success === true || data.success === "true")) {
+          done(true, "Thanks. We have your message and will reply soon.");
+        } else {
+          done(false, (data && data.message) ? data.message : "Your message could not be sent. Please try again.");
+        }
+      })
+      .catch(function () { sendViaFrame(); });
   });
 })();
 </script>
