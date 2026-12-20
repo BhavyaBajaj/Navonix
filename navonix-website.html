@@ -1,0 +1,656 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navonix</title>
+<meta name="claude:search" content="One-page marketing website for Navonix, a technology company building custom AI-powered business systems for D2C brands, starting with skincare and beauty. Sections cover centralised portals, integrated dashboards, intelligent workflows, support automation, data and API integration, custom applications, how the work runs, and a contact form. Cherry red, cream and black design. Similar to an AI agency or software consultancy landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-label%3D%22Navonix%20icon%22%3E%3Ctitle%3ENavonix%20icon%3C/title%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22%239E1B32%22/%3E%3Cpolygon%20points%3D%22256%2C135.4%20256%2C329.16%20136.19%2C386.84%22%20fill%3D%22%23F5EEE2%22%20stroke%3D%22%23F5EEE2%22%20stroke-width%3D%2214.79%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%22256%2C135.4%20375.81%2C386.84%20256%2C329.16%22%20fill%3D%22%23161011%22%20stroke%3D%22%23161011%22%20stroke-width%3D%2214.79%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: one long page of full-width bands (cream, black, cherry) around a single centred column. The hero pairs the headline with an example unified dashboard. */
+:root {
+  --cherry: #9E1B32;
+  --cherry-deep: #7A1226;
+  --cream: #F5EEE2;
+  --cream-deep: #EBE0CE;
+  --ink: #161011;
+  --ink-soft: #261C1D;
+  --muted: #5C4D4E;
+  --muted-on-ink: #CDC0BB;
+  --cream-on-cherry: #F7E1DA;
+  --line: #D8CAB6;
+  --line-ink: #3B2F30;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--cream);
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+section[id] { scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px)); }
+
+.wrap {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--cherry);
+  transform: rotate(45deg);
+  flex: none;
+}
+.nav-links { display: none; gap: 30px; }
+.nav-links a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a:hover { border-bottom-color: var(--cherry); }
+@media (min-width: 800px) { .nav-links { display: flex; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  font: 700 1rem/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-primary { background: var(--cherry); color: var(--cream); }
+.btn-primary:hover { background: var(--cherry-deep); }
+.btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-ghost:hover { background: var(--ink); color: var(--cream); }
+.btn-small { min-height: 42px; padding: 0 18px; font-size: 0.95rem; }
+:focus-visible { outline: 3px solid var(--cherry); outline-offset: 3px; }
+.band-ink :focus-visible, .band-cherry :focus-visible { outline-color: var(--cream); }
+
+/* Type */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cherry);
+  margin-bottom: 16px;
+}
+.band-ink .eyebrow { color: #E4788B; }
+.band-cherry .eyebrow { color: var(--cream-on-cherry); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+h1 {
+  font-weight: 800;
+  font-size: clamp(2.45rem, 7.4vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-weight: 800;
+  font-size: clamp(1.95rem, 4.8vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+h3 { font-weight: 700; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
+.cherry { color: var(--cherry); }
+.lead { max-width: 60ch; font-size: 1.15rem; color: var(--muted); }
+.band-ink .lead { color: var(--muted-on-ink); }
+
+/* Bands */
+.band { padding-block: clamp(56px, 9vw, 104px); }
+.band-ink { background: var(--ink); color: var(--cream); }
+.band-cherry { background: var(--cherry); color: var(--cream); }
+.section-head { display: grid; gap: 0; margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head .lead { margin-top: 18px; }
+
+/* Hero */
+.hero { padding-block: clamp(44px, 8vw, 92px); }
+.hero-grid { display: grid; gap: 48px; align-items: center; }
+.hero-grid > * { min-width: 0; }
+@media (min-width: 940px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 64px; } }
+.hero .lead { margin-top: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.works-with {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* Example dashboard */
+.board {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -28px rgba(22, 16, 17, 0.55);
+}
+.board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line-ink);
+}
+.board-title { display: flex; align-items: center; gap: 10px; font-weight: 700; line-height: 1.2; }
+.board-title .board-mark { height: 26px; width: auto; margin: -4px 0 -4px -4px; flex: none; }
+.brand .logo { display: block; height: 52px; width: auto; }
+.site-footer .brand .logo { height: 64px; margin-left: -8px; }
+@media (max-width: 480px) { .brand .logo { height: 44px; } }
+.board-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted-on-ink); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.board-body { display: grid; gap: 22px; padding: 20px; }
+.board-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-on-ink); margin-bottom: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { background: var(--ink-soft); border: 1px solid var(--line-ink); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.tile-n { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1.1; }
+.tile-l { margin-top: 4px; font-size: 0.8rem; line-height: 1.3; color: var(--muted-on-ink); }
+.tile-alert .tile-n { color: #E4788B; }
+.sources li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line-ink);
+  font-size: 0.95rem;
+}
+.source-name { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
+.source-name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #E4788B; flex: none; }
+.source-data { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--muted-on-ink); text-align: right; }
+.board-foot { padding: 14px 20px; border-top: 1px solid var(--line-ink); font-size: 0.88rem; color: var(--muted-on-ink); }
+.board-foot strong { color: var(--cream); }
+
+/* Problems */
+.problems { display: grid; gap: 0 48px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .problems { grid-template-columns: 1fr 1fr; } }
+.problem { padding-block: 26px; border-top: 1px solid var(--line-ink); }
+.problem h3 { margin-bottom: 8px; }
+.problem p { color: var(--muted-on-ink); }
+
+/* Services */
+.services { display: grid; gap: 44px 36px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.service { border-top: 3px solid var(--cherry); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.service p { color: var(--muted); }
+.service .tag { color: var(--ink); }
+.tag {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Approach */
+.compare { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .compare { grid-template-columns: 1fr 1fr; gap: 28px; } }
+.panel { padding: clamp(22px, 4vw, 36px); border-radius: 10px; min-width: 0; }
+.panel h3 { margin-bottom: 18px; }
+.panel-generic { border: 1px solid var(--line-ink); color: var(--muted-on-ink); }
+.panel-generic h3 { color: var(--muted-on-ink); }
+.panel-navonix { background: var(--cream); color: var(--ink); }
+.panel li { padding-block: 14px; border-top: 1px solid currentColor; border-top-color: rgba(128, 112, 108, 0.35); display: grid; grid-template-columns: 1.4em 1fr; gap: 6px; }
+.panel li::before { content: "–"; }
+.panel-navonix li::before { content: "✓"; color: var(--cherry); font-weight: 700; }
+.panel li strong { display: block; }
+
+/* Process */
+.steps { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.step { border-top: 1px solid var(--ink); padding-top: 18px; min-width: 0; }
+.step-n { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--cherry); margin-bottom: 14px; }
+.step h3 { margin-bottom: 8px; }
+.step p { color: var(--muted); }
+
+/* Vision */
+.vision-grid { display: grid; gap: 40px; }
+.vision-grid > * { min-width: 0; }
+@media (min-width: 900px) { .vision-grid { grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: start; } }
+.vision-lead { margin-top: 22px; max-width: 52ch; color: var(--cream-on-cherry); font-size: 1.15rem; }
+.stack {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(247, 225, 218, 0.4);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.8;
+  color: var(--cream-on-cherry);
+}
+.principle { padding-block: 20px; border-top: 1px solid rgba(247, 225, 218, 0.4); }
+.principle:first-child { border-top: 0; padding-top: 0; }
+.principle h3 { margin-bottom: 6px; }
+.principle p { color: var(--cream-on-cherry); }
+
+/* Contact */
+.contact-grid { display: grid; gap: 40px; }
+.contact-grid > * { min-width: 0; }
+@media (min-width: 900px) { .contact-grid { grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; } }
+.contact-copy .lead { margin-top: 18px; }
+.form-card { background: #FBF7F0; border: 1px solid var(--line); border-radius: 10px; padding: clamp(20px, 4vw, 32px); display: grid; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field-row { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .field-row { grid-template-columns: 1fr 1fr; } }
+label { font-weight: 700; font-size: 0.92rem; }
+input, select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  font: 400 1rem/1.4 var(--font-body);
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1.5px solid #BFAF9A;
+  border-radius: 6px;
+}
+textarea { min-height: 120px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--cherry); outline-offset: 1px; border-color: var(--cherry); }
+.form-status { min-height: 1.5em; font-size: 0.95rem; color: var(--muted); }
+
+/* Footer */
+.site-footer { background: var(--ink); color: var(--cream); padding-block: 44px; }
+.footer-row { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-start; }
+.footer-row p { color: var(--muted-on-ink); max-width: 36ch; margin-top: 10px; font-size: 0.95rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.footer-links a { font-size: 0.95rem; text-decoration: none; padding: 4px 0; }
+.footer-links a:hover { text-decoration: underline; text-decoration-color: #E4788B; text-underline-offset: 4px; }
+.copyright { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line-ink); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--muted-on-ink); }
+</style>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Navonix, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830.84 236.16" class="logo" role="img" aria-label="Navonix"><title>Navonix</title><polygon points="114.8,48.38 114.8,155.8 48.38,187.78" fill="#9E1B32" stroke="#9E1B32" stroke-width="8.2" stroke-linejoin="round"/><polygon points="114.8,48.38 181.22,187.78 114.8,155.8" fill="#161011" stroke="#161011" stroke-width="8.2" stroke-linejoin="round"/><g fill="#161011" transform="translate(247.31 154.08)"><path d="M7 0V-72H19.2L52.6 -21.25V-72H64.8V0H52.6L19.2 -50.75V0Z"/><path d="M89.8 0 112.5 -72H130.15L152.85 0H140.45L135.5 -15.6H107.1L102.2 0ZM131.9 -26.85 121.2 -60.35 110.65 -26.85Z"/><path d="M194.05 0 171.35 -72H183.75L202.75 -11.7L222 -72H234.4L211.7 0Z"/><path d="M288.35 1.5Q277.55 1.5 269.85 -3.23Q262.15 -7.95 258.02 -16.4Q253.9 -24.85 253.9 -36Q253.9 -47.15 258.02 -55.6Q262.15 -64.05 269.85 -68.78Q277.55 -73.5 288.35 -73.5Q299.15 -73.5 306.88 -68.78Q314.6 -64.05 318.72 -55.6Q322.85 -47.15 322.85 -36Q322.85 -24.85 318.72 -16.4Q314.6 -7.95 306.88 -3.23Q299.15 1.5 288.35 1.5ZM288.35 -9.85Q295.6 -9.8 300.42 -13.05Q305.25 -16.3 307.67 -22.2Q310.1 -28.1 310.1 -36Q310.1 -43.9 307.67 -49.73Q305.25 -55.55 300.42 -58.8Q295.6 -62.05 288.35 -62.15Q281.1 -62.2 276.3 -58.95Q271.5 -55.7 269.07 -49.8Q266.65 -43.9 266.65 -36Q266.65 -28.1 269.05 -22.27Q271.45 -16.45 276.27 -13.2Q281.1 -9.95 288.35 -9.85Z"/><path d="M348.85 0V-72H361.05L394.45 -21.25V-72H406.65V0H394.45L361.05 -50.75V0Z"/><path d="M437.65 0V-72H449.7V0Z"/><path d="M474.7 0 499.1 -36.4 475.4 -72H490.15L506.55 -46.65L522.8 -72H537.65L513.95 -36.4L538.25 0H523.5L506.55 -26.15L489.55 0Z"/></g></svg></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#contact">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Intelligent business systems for D2C brands</p>
+        <h1>Smart systems that run your <span class="cherry">D2C business.</span></h1>
+        <p class="lead">Navonix builds custom AI-powered business systems for D2C brands, starting with skincare and beauty. Portals, dashboards and workflows that bring your scattered tools and data into one place, built around the way you operate.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Book a discovery call</a>
+          <a class="btn btn-ghost" href="#services">See what we build</a>
+        </div>
+        <p class="works-with">SHOPIFY · MARKETPLACES · AD CHANNELS · LOGISTICS · SUPPORT TOOLS</p>
+      </div>
+
+      <figure class="board" aria-label="Example unified business dashboard">
+        <div class="board-head">
+          <div class="board-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251.11 260" class="board-mark" role="img" aria-label="Navonix mark"><title>Navonix mark</title><polygon points="125.56,35.56 125.56,181.11 35.56,224.44" fill="#E0485F" stroke="#E0485F" stroke-width="11.11" stroke-linejoin="round"/><polygon points="125.56,35.56 215.56,224.44 125.56,181.11" fill="#F5EEE2" stroke="#F5EEE2" stroke-width="11.11" stroke-linejoin="round"/></svg>Business overview</div>
+          <div class="board-sub">Example view</div>
+        </div>
+        <div class="board-body">
+          <div>
+            <p class="board-label">Today</p>
+            <div class="tiles">
+              <div class="tile"><div class="tile-n">128</div><div class="tile-l">Orders</div></div>
+              <div class="tile tile-alert"><div class="tile-n">6</div><div class="tile-l">Delayed shipments</div></div>
+              <div class="tile"><div class="tile-n">14</div><div class="tile-l">Open tickets</div></div>
+            </div>
+          </div>
+          <div>
+            <p class="board-label">Connected sources</p>
+            <ul class="sources">
+              <li><span class="source-name">Shopify</span><span class="source-data">Orders, products</span></li>
+              <li><span class="source-name">Marketplaces</span><span class="source-data">Listings, sales</span></li>
+              <li><span class="source-name">Ad channels</span><span class="source-data">Spend, returns</span></li>
+              <li><span class="source-name">Logistics</span><span class="source-data">Shipments, delivery</span></li>
+              <li><span class="source-name">Support tools</span><span class="source-data">Tickets, chats</span></li>
+            </ul>
+          </div>
+        </div>
+        <figcaption class="board-foot"><strong>AI flags the 6 delayed shipments</strong> and drafts updates for the affected customers.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band-ink" id="problems">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The problem</p>
+        <h2>Your business data lives in too many places.</h2>
+        <p class="lead">Most D2C brands run on a patchwork of platforms that do not talk to each other. The result is manual work, slow answers and decisions made with half the picture.</p>
+      </div>
+      <div class="problems">
+        <div class="problem">
+          <h3>Data is scattered across platforms</h3>
+          <p>Shopify, marketplaces, ad accounts, courier dashboards and support tools each show only one piece of the business.</p>
+        </div>
+        <div class="problem">
+          <h3>Reporting is done by hand</h3>
+          <p>Someone exports spreadsheets every week to answer simple questions about sales, returns and ad performance.</p>
+        </div>
+        <div class="problem">
+          <h3>Teams repeat the same tasks</h3>
+          <p>Answering order queries, updating listings, tagging orders and chasing couriers fill hours that could go to growth.</p>
+        </div>
+        <div class="problem">
+          <h3>Software forces you to adapt</h3>
+          <p>Off-the-shelf tools make you change how you work, or add one more subscription that still does not fit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we build</p>
+        <h2>Complete systems, built around how you operate.</h2>
+        <p class="lead">We go beyond chatbots and basic automation. Each system connects the parts of your business that do not talk to each other yet.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <h3>Centralised business portals</h3>
+          <p>One place for your team to manage orders, products, customers and operations, instead of jumping between tabs and tools.</p>
+          <p class="tag">Orders · Products · Customers</p>
+        </article>
+        <article class="service">
+          <h3>Integrated dashboards</h3>
+          <p>Sales, ad performance, delivery and support data from every platform in one live view, so you can see the whole business at once.</p>
+          <p class="tag">Shopify · Marketplaces · Ads · Logistics</p>
+        </article>
+        <article class="service">
+          <h3>Intelligent workflow systems</h3>
+          <p>Rules and AI that move work along on their own: tagging orders, flagging delays, routing tickets and sending customer updates.</p>
+          <p class="tag">Triggers · Routing · Alerts</p>
+        </article>
+        <article class="service">
+          <h3>Customer support automation</h3>
+          <p>AI assistants on WhatsApp and your website that answer order and product questions in your brand's voice, and hand over to your team when needed.</p>
+          <p class="tag">WhatsApp · Website · Helpdesk</p>
+        </article>
+        <article class="service">
+          <h3>Data and API integration</h3>
+          <p>Connectors that pull data from your platforms, clean it and keep it in sync, so every report starts from the same numbers.</p>
+          <p class="tag">APIs · Data pipelines</p>
+        </article>
+        <article class="service">
+          <h3>Custom applications</h3>
+          <p>Internal tools for a process only your business has, from restock planning to batch and expiry tracking.</p>
+          <p class="tag">Built for your process</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-ink" id="approach">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our approach</p>
+        <h2>Built around your business, not the other way round.</h2>
+        <p class="lead">Generic software pushes every brand into the same shape. We start by understanding how you operate, then build the technology to fit.</p>
+      </div>
+      <div class="compare">
+        <div class="panel panel-generic">
+          <h3>Off-the-shelf software</h3>
+          <ul>
+            <li><span><strong>Fit</strong>You adapt your process to the tool.</span></li>
+            <li><span><strong>Data</strong>Each platform keeps its own separate numbers.</span></li>
+            <li><span><strong>Daily work</strong>Manual exports, copy-paste and checking tabs.</span></li>
+            <li><span><strong>Growth</strong>Outgrown, then replaced or patched.</span></li>
+          </ul>
+        </div>
+        <div class="panel panel-navonix">
+          <h3>A Navonix system</h3>
+          <ul>
+            <li><span><strong>Fit</strong>The system is built around your process.</span></li>
+            <li><span><strong>Data</strong>Information from every platform lands in one place.</span></li>
+            <li><span><strong>Daily work</strong>Workflows and AI handle the repeat tasks.</span></li>
+            <li><span><strong>Growth</strong>Extended as you add channels, products and teams.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How we work</p>
+        <h2>From first call to a system your team trusts.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-n">1</div>
+          <h3>Understand</h3>
+          <p>We learn how your business runs, which platforms you use and where time and data get lost.</p>
+        </li>
+        <li class="step">
+          <div class="step-n">2</div>
+          <h3>Design</h3>
+          <p>We map the system, choose what to build first and agree what success looks like.</p>
+        </li>
+        <li class="step">
+          <div class="step-n">3</div>
+          <h3>Build and connect</h3>
+          <p>We build the portal, dashboards or workflows, connect your platforms through their APIs and test with real data.</p>
+        </li>
+        <li class="step">
+          <div class="step-n">4</div>
+          <h3>Launch and improve</h3>
+          <p>We go live, train your team, review the results and keep extending the system as you grow.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-cherry" id="vision">
+    <div class="wrap vision-grid">
+      <div>
+        <p class="eyebrow">Where we are going</p>
+        <h2>The digital infrastructure behind modern consumer brands.</h2>
+        <p class="vision-lead">We start with D2C skincare and beauty, and build toward the technology that powers modern consumer businesses. Every system combines AI with solid engineering, so your operations run on one clear foundation.</p>
+        <p class="stack">AI · Software development · APIs · Data engineering · Workflow automation</p>
+      </div>
+      <div>
+        <div class="principle">
+          <h3>Unified</h3>
+          <p>Scattered data becomes one clear view of the business.</p>
+        </div>
+        <div class="principle">
+          <h3>Scalable</h3>
+          <p>Built to take on more channels, orders and teams without more manual work.</p>
+        </div>
+        <div class="principle">
+          <h3>Secure</h3>
+          <p>Each system gets access only to the business and customer data it needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow">Get in touch</p>
+        <h2>Tell us how your business runs.</h2>
+        <p class="lead">Share a few details about your brand and where work or data gets stuck. We read every message and reply with questions or a time to talk.</p>
+      </div>
+      <form class="form-card" id="enquiry-form" action="https://formsubmit.co/bhavyabajaj2006@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_next" id="f-next" value="">
+        <input type="hidden" name="_subject" value="New Navonix enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-brand">Brand name</label>
+            <input id="f-brand" name="brand" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-site">Website or Shopify store</label>
+            <input id="f-site" name="site" type="text" inputmode="url" autocomplete="url">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-topic">What would you like help with?</label>
+          <select id="f-topic" name="topic">
+            <option>A central portal or dashboard</option>
+            <option>Connecting my platforms and data</option>
+            <option>Workflow automation</option>
+            <option>Customer support automation</option>
+            <option>A custom application</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Which platforms do you use, and what is slowing you down?</label>
+          <textarea id="f-message" name="message"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" id="f-submit">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <div>
+        <a class="brand" href="#top" aria-label="Navonix, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830.84 236.16" class="logo" role="img" aria-label="Navonix"><title>Navonix</title><polygon points="114.8,48.38 114.8,155.8 48.38,187.78" fill="#E0485F" stroke="#E0485F" stroke-width="8.2" stroke-linejoin="round"/><polygon points="114.8,48.38 181.22,187.78 114.8,155.8" fill="#F5EEE2" stroke="#F5EEE2" stroke-width="8.2" stroke-linejoin="round"/><g fill="#F5EEE2" transform="translate(247.31 154.08)"><path d="M7 0V-72H19.2L52.6 -21.25V-72H64.8V0H52.6L19.2 -50.75V0Z"/><path d="M89.8 0 112.5 -72H130.15L152.85 0H140.45L135.5 -15.6H107.1L102.2 0ZM131.9 -26.85 121.2 -60.35 110.65 -26.85Z"/><path d="M194.05 0 171.35 -72H183.75L202.75 -11.7L222 -72H234.4L211.7 0Z"/><path d="M288.35 1.5Q277.55 1.5 269.85 -3.23Q262.15 -7.95 258.02 -16.4Q253.9 -24.85 253.9 -36Q253.9 -47.15 258.02 -55.6Q262.15 -64.05 269.85 -68.78Q277.55 -73.5 288.35 -73.5Q299.15 -73.5 306.88 -68.78Q314.6 -64.05 318.72 -55.6Q322.85 -47.15 322.85 -36Q322.85 -24.85 318.72 -16.4Q314.6 -7.95 306.88 -3.23Q299.15 1.5 288.35 1.5ZM288.35 -9.85Q295.6 -9.8 300.42 -13.05Q305.25 -16.3 307.67 -22.2Q310.1 -28.1 310.1 -36Q310.1 -43.9 307.67 -49.73Q305.25 -55.55 300.42 -58.8Q295.6 -62.05 288.35 -62.15Q281.1 -62.2 276.3 -58.95Q271.5 -55.7 269.07 -49.8Q266.65 -43.9 266.65 -36Q266.65 -28.1 269.05 -22.27Q271.45 -16.45 276.27 -13.2Q281.1 -9.95 288.35 -9.85Z"/><path d="M348.85 0V-72H361.05L394.45 -21.25V-72H406.65V0H394.45L361.05 -50.75V0Z"/><path d="M437.65 0V-72H449.7V0Z"/><path d="M474.7 0 499.1 -36.4 475.4 -72H490.15L506.55 -46.65L522.8 -72H537.65L513.95 -36.4L538.25 0H523.5L506.55 -26.15L489.55 0Z"/></g></svg></a>
+        <p>Intelligent business systems for D2C brands, starting with skincare and beauty.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <p class="copyright" style="max-width:none">&copy; <span id="year">2026</span> NAVONIX. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById("enquiry-form");
+  var statusEl = document.getElementById("form-status");
+  var btn = document.getElementById("f-submit");
+  var nextEl = document.getElementById("f-next");
+  var year = document.getElementById("year");
+  if (year) { year.textContent = new Date().getFullYear(); }
+
+  // On a hosted site, send people back here after the message is sent.
+  if (/^https?:$/.test(location.protocol)) {
+    nextEl.value = location.origin + location.pathname + "?sent=1#contact";
+  } else {
+    nextEl.disabled = true;
+  }
+
+  if (/[?&]sent=1/.test(location.search)) {
+    statusEl.textContent = "Thanks. We have your message and will reply soon.";
+    try { history.replaceState(null, "", location.pathname + "#contact"); } catch (err) {}
+  }
+
+  window.addEventListener("pageshow", function () { btn.disabled = false; });
+
+  form.addEventListener("submit", function (e) {
+    var name = form.elements["name"].value.trim();
+    var email = form.elements["email"].value.trim();
+    if (!name || email.indexOf("@") < 1) {
+      e.preventDefault();
+      statusEl.textContent = "Please add your name and a valid work email.";
+      return;
+    }
+    if (window.claude) {
+      e.preventDefault();
+      statusEl.textContent = "This preview cannot send messages. Use the form on your hosted site.";
+      return;
+    }
+    statusEl.textContent = "Sending...";
+    btn.disabled = true;
+  });
+})();
+</script>
